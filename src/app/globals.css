@@ -683,3 +683,153 @@ button:disabled {
   cursor: pointer;
   color: #116be9;
 }
+
+/* ===== Skeleton ===== */
+.sk {
+  background: linear-gradient(90deg, #eee 25%, #f7f7f7 50%, #eee 75%);
+  background-size: 200% 100%;
+  animation: sk-shimmer 1.4s infinite;
+  border-radius: 8px;
+}
+.sk-circle { border-radius: 50%; }
+@keyframes sk-shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+/* ===== App shell + sidebar ===== */
+.app { display: flex; min-height: 100vh; }
+.app__main { flex: 1; margin-left: 200px; padding: 40px; min-width: 0; }
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 200px;
+  background: #f7faf9;
+  display: flex;
+  flex-direction: column;
+  z-index: 10;
+}
+.sidebar__logo {
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 16px;
+}
+.sidebar__logo img { max-width: 100%; max-height: 40px; }
+.sidebar__wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-bottom: 24px;
+}
+.sidebar__link {
+  display: flex;
+  align-items: center;
+  height: 56px;
+  padding-left: 24px;
+  color: #032b41;
+  text-decoration: none;
+  border-left: 4px solid transparent;
+  cursor: pointer;
+}
+.sidebar__link:hover { background: #f1f6f4; }
+.sidebar__link--active { border-left-color: #2bd97c; background: #f1f6f4; }
+.sidebar__link--disabled { cursor: not-allowed; opacity: 0.5; }
+.sidebar__link--disabled:hover { background: transparent; }
+.sidebar__btn {
+  width: 100%;
+  background: transparent;
+  border-top: none;
+  border-right: none;
+  border-bottom: none;
+  font: inherit;
+  text-align: left;
+}
+.sidebar__icon { display: flex; font-size: 22px; margin-right: 12px; }
+.sidebar__text { font-size: 16px; }
+
+/* ===== For You page ===== */
+.for-you__section { margin-bottom: 32px; }
+.for-you__title { font-size: 22px; font-weight: 700; color: #032b41; margin-bottom: 8px; }
+.for-you__sub--title { font-weight: 300; color: #394547; margin-bottom: 16px; }
+
+.selected__book {
+  display: flex;
+  gap: 24px;
+  max-width: 700px;
+  background: #fbefd6;
+  padding: 24px;
+  border-radius: 4px;
+  color: #032b41;
+  text-decoration: none;
+  margin-top: 16px;
+}
+.selected__book--sub-title {
+  width: 40%;
+  font-size: 14px;
+  border-right: 1px solid #bac8ce;
+  padding-right: 24px;
+}
+.selected__book--content { display: flex; flex: 1; gap: 16px; align-items: center; }
+.selected__book--img { width: 110px; flex-shrink: 0; }
+.selected__book--title { font-weight: 600; margin-bottom: 8px; }
+.selected__book--author { font-size: 14px; color: #394547; margin-bottom: 12px; }
+.selected__book--play-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #032b41;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+}
+
+.books__wrapper { display: flex; gap: 16px; overflow-x: auto; padding: 8px 4px 16px; }
+.book {
+  position: relative;
+  flex: 0 0 172px;
+  padding: 8px;
+  border-radius: 4px;
+  color: #032b41;
+  text-decoration: none;
+}
+.book:hover { background: #f1f6f4; }
+.book__pill {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 1;
+  background: #032b41;
+  color: #fff;
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+.book__img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; margin-bottom: 8px; }
+.book__title { font-weight: 600; margin-bottom: 8px; }
+.book__author { font-size: 14px; color: #6b757b; margin-bottom: 8px; }
+.book__sub-title { font-size: 14px; color: #394547; margin-bottom: 8px; }
+.book__rating { display: flex; align-items: center; gap: 4px; font-size: 14px; color: #6b757b; }
+
+@media (max-width: 768px) {
+  .sidebar { width: 64px; }
+  .sidebar__logo { display: none; }
+  .sidebar__text { display: none; }
+  .sidebar__link { padding-left: 0; justify-content: center; }
+  .sidebar__icon { margin-right: 0; }
+  .app__main { margin-left: 64px; padding: 24px 16px; }
+  .selected__book { flex-direction: column; }
+  .selected__book--sub-title {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid #bac8ce;
+    padding: 0 0 16px;
+  }
+}
