@@ -2,9 +2,12 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { BiTime } from "react-icons/bi";
 import { BsPlayFill } from "react-icons/bs";
 import BookCard from "@/components/BookCard";
+import { useAudioDuration } from "@/hooks/useAudioDuration";
 import { getBooksByStatus } from "@/lib/api";
+import { formatTime } from "@/lib/format";
 import type { Book } from "@/types/book";
 
 function BookSkeletons() {
@@ -18,6 +21,31 @@ function BookSkeletons() {
         </div>
       ))}
     </>
+  );
+}
+
+function SelectedBook({ book }: { book: Book }) {
+  const duration = useAudioDuration(book.audioLink);
+
+  return (
+    <Link href={`/book/${book.id}`} className="selected__book">
+      <div className="selected__book--sub-title">{book.subTitle}</div>
+      <div className="selected__book--content">
+        <img className="selected__book--img" src={book.imageLink} alt={book.title} />
+        <div>
+          <div className="selected__book--title">{book.title}</div>
+          <div className="selected__book--author">{book.author}</div>
+          <div className="selected__book--play">
+            <div className="selected__book--play-icon">
+              <BsPlayFill />
+            </div>
+            <span className="selected__book--duration">
+              <BiTime /> {duration ? formatTime(duration) : "--:--"}
+            </span>
+          </div>
+        </div>
+      </div>
+    </Link>
   );
 }
 
@@ -89,25 +117,7 @@ export default function ForYou() {
         {loading ? (
           <div className="sk" style={{ width: "100%", maxWidth: 700, height: 160 }}></div>
         ) : (
-          selected && (
-            <Link href={`/book/${selected.id}`} className="selected__book">
-              <div className="selected__book--sub-title">{selected.subTitle}</div>
-              <div className="selected__book--content">
-                <img
-                  className="selected__book--img"
-                  src={selected.imageLink}
-                  alt={selected.title}
-                />
-                <div>
-                  <div className="selected__book--title">{selected.title}</div>
-                  <div className="selected__book--author">{selected.author}</div>
-                  <div className="selected__book--play-icon">
-                    <BsPlayFill />
-                  </div>
-                </div>
-              </div>
-            </Link>
-          )
+          selected && <SelectedBook book={selected} />
         )}
       </section>
 

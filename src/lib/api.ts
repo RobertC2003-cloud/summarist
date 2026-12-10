@@ -10,3 +10,18 @@ export async function getBooksByStatus(
   const data = await res.json();
   return Array.isArray(data) ? data : [data];
 }
+
+export async function getBookById(id: string): Promise<Book> {
+  const res = await fetch(`${BASE}/getBook?id=${id}`);
+  if (!res.ok) throw new Error("Failed to fetch book");
+  return res.json();
+}
+
+export async function searchBooks(search: string): Promise<Book[]> {
+  const res = await fetch(
+    `${BASE}/getBooksByAuthorOrTitle?search=${encodeURIComponent(search)}`
+  );
+  if (!res.ok) throw new Error("Failed to search books");
+  const data = await res.json();
+  return Array.isArray(data) ? data : [];
+}
